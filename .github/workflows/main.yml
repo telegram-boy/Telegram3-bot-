@@ -12,29 +12,30 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Recuperer le code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Installer Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Installer les dependances
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Verifier le token
+      - name: Verify Telegram token
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: |
           if [ -z "$BOT_TOKEN" ]; then
-            echo "Erreur : BOT_TOKEN manquant"
+            echo "ERROR: BOT_TOKEN is missing!"
             exit 1
           fi
+          echo "Telegram token is configured."
 
-      - name: Lancer le bot
+      - name: Run Telegram Bot
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: python main.py
