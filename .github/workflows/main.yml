@@ -1,5 +1,5 @@
 
-name: Telegram Bot Deployment
+name: Telegram Bot
 
 on:
   workflow_dispatch:
@@ -7,10 +7,14 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   run-bot:
-    name: Deploy Telegram Bot
+    name: Run Telegram Bot
     runs-on: ubuntu-latest
+    timeout-minutes: 350
 
     steps:
       - name: Checkout Repository
@@ -20,6 +24,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Install Dependencies
         run: |
@@ -34,10 +39,10 @@ jobs:
             echo "ERROR: BOT_TOKEN is missing!"
             exit 1
           fi
-          echo "Telegram token is configured successfully."
+          echo "Telegram token is configured."
 
       - name: Start Telegram Bot
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-        run: python main.py
+        run: python -u main.py
         
