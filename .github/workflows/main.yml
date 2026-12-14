@@ -1,5 +1,5 @@
 
-name: COUPON VIP
+name: Telegram Bot Deployment
 
 on:
   workflow_dispatch:
@@ -9,10 +9,11 @@ on:
 
 jobs:
   run-bot:
+    name: Deploy Telegram Bot
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -20,12 +21,12 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
+      - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Verify Telegram token
+      - name: Verify Telegram Token
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: |
@@ -33,9 +34,9 @@ jobs:
             echo "ERROR: BOT_TOKEN is missing!"
             exit 1
           fi
-          echo "Telegram token is configured."
+          echo "Telegram token is configured successfully."
 
-      - name: Run Telegram Bot
+      - name: Start Telegram Bot
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
         run: python main.py
